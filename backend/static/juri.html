@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent-Auth — Canlı Demo</title>
+  <link rel="stylesheet" href="/static/css/juri.css" />
+</head>
+<body>
+  <div class="demo-shell">
+    <header class="demo-top">
+      <div>
+        <h1>Agent-Auth</h1>
+        <p class="sub">Tek sayfa: kullanıcı · anlatım · kod · mimari · canlı API</p>
+      </div>
+      <div class="top-actions">
+        <span id="statusPill" class="status-pill">Kontrol…</span>
+        <a class="btn" href="/docs" target="_blank" rel="noopener">API</a>
+        <button type="button" id="btnStop" class="btn">Sıfırla</button>
+        <button type="button" id="btnStart" class="btn btn-primary" disabled>▶ Rehberli Demoyu Başlat</button>
+      </div>
+    </header>
+
+    <aside class="jury-help">
+      <strong>Jüri / ziyaretçi için</strong>
+      «Rehberli Demoyu Başlat»a basın. Sol tarafta <em>kullanıcının telefonu</em>, ortada <em>çalışan sistem kodu</em>,
+      altta <em>mimari ve gerçek API günlüğü</em> aynı anda ilerler. Bu site internette sürekli açıktır; yerel bilgisayar gerekmez.
+    </aside>
+
+    <div class="step-progress" aria-hidden="true">
+      <div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div>
+      <div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div>
+    </div>
+
+    <p id="narrationBar" class="narration-bar">
+      <strong>Hazır</strong> Demoyu başlatın; her adımda Türkçe anlatım otomatik güncellenir.
+    </p>
+
+    <main class="demo-grid">
+      <section class="panel panel-user">
+        <div class="panel-head">📱 Kullanıcı — Mobil bankacılık</div>
+        <div class="panel-body">
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="phone-header">Agent-Auth</div>
+              <div id="userPanel"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">⚙️ Sistem — Çalışan kod</div>
+        <div class="panel-body">
+          <div id="codePanel"></div>
+          <div id="terminalOut" class="terminal-out">API çıktısı burada…</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">🔗 Mimari — Bileşenler arası akış</div>
+        <div class="panel-body diagram">
+          <div class="dnode" data-id="mobile">📱<br/>Kullanıcı</div>
+          <span class="darrow">→</span>
+          <div class="dnode" data-id="agent">🤖<br/>AI Ajan</div>
+          <span class="darrow">→</span>
+          <div class="dnode" data-id="bank">🏦<br/>Banka</div>
+          <span class="darrow">→</span>
+          <div class="dnode" data-id="redis">⚡<br/>Redis</div>
+          <span class="darrow">→</span>
+          <div class="dnode" data-id="merchant">🛒<br/>Üye işyeri</div>
+        </div>
+      </section>
+
+      <section class="panel panel-log">
+        <div class="panel-head">📋 Olay günlüğü — Gerçek API kayıtları</div>
+        <div class="panel-body">
+          <ul id="eventLog" class="log-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <footer style="padding:0.75rem 1.25rem;font-size:0.75rem;color:var(--muted);border-top:1px solid var(--border)">
+      Agent-Auth · M2M ödeme yetkilendirme prototipi ·
+      <a href="/docs" target="_blank" rel="noopener">Teknik dokümantasyon</a>
+    </footer>
+  </div>
+  <script src="/static/js/juri-guided.js"></script>
+</body>
+</html>

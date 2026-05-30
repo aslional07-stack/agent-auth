@@ -1,0 +1,325 @@
+:root {
+  --bg: #0b0f14;
+  --surface: #121a24;
+  --border: #1f2d3d;
+  --text: #e8eef5;
+  --muted: #8fa3b8;
+  --accent: #3dd6c6;
+  --accent-dim: #1a6b63;
+  --warn: #f5a623;
+  --danger: #ff5c5c;
+  --ok: #4ade80;
+  font-family: "DM Sans", system-ui, sans-serif;
+  color: var(--text);
+  background: radial-gradient(1200px 600px at 10% -10%, #14304a 0%, transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, #0d3d38 0%, transparent 50%), var(--bg);
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+}
+
+.brand p {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  max-width: 36rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  transition: 0.15s ease;
+}
+
+button.primary {
+  background: linear-gradient(135deg, var(--accent-dim), #0e4a44);
+  border-color: #2a8f84;
+  color: #eafffb;
+  font-weight: 600;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  border-color: #3a556d;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 1rem;
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: rgba(18, 26, 36, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  backdrop-filter: blur(8px);
+}
+
+.panel h2 {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.metric {
+  background: #0d141c;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem;
+}
+
+.metric span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.metric strong {
+  font-size: 1.25rem;
+  font-family: "JetBrains Mono", monospace;
+}
+
+.events {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 420px;
+  overflow: auto;
+}
+
+.events li {
+  border-left: 3px solid var(--border);
+  padding: 0.55rem 0 0.55rem 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.events li.type-token_issued {
+  border-color: var(--accent);
+}
+.events li.type-checkout_approved {
+  border-color: var(--ok);
+}
+.events li.type-circuit_breaker {
+  border-color: var(--danger);
+}
+.events li.type-demo_complete {
+  border-color: var(--warn);
+}
+
+.event-type {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+.event-msg {
+  margin: 0.15rem 0 0;
+}
+
+.event-time {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.flow-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  background: #0d141c;
+  border: 1px solid var(--border);
+}
+
+.step.done {
+  border-color: #2d6b4a;
+}
+
+.step-num {
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  background: var(--border);
+  font-weight: 700;
+}
+
+.step.done .step-num {
+  background: var(--ok);
+  color: #052e16;
+}
+
+.status-banner {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: rgba(61, 214, 198, 0.08);
+  border: 1px solid #2a6f68;
+  font-size: 0.95rem;
+}
+
+.status-banner.error {
+  background: rgba(255, 92, 92, 0.08);
+  border-color: #7a3030;
+}
+
+.api-status {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.api-status[data-ok="yes"] {
+  color: var(--ok);
+}
+.api-status[data-ok="no"] {
+  color: var(--danger);
+}
+.api-status[data-ok="pending"] {
+  color: var(--muted);
+}
+
+.step.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(61, 214, 198, 0.25);
+}
+
+/* Jüri sunum modu — büyük yazı, projeksiyon */
+.jury-mode {
+  max-width: 1280px;
+}
+
+.jury-mode .brand h1 {
+  font-size: 2.4rem;
+}
+
+.jury-mode .brand p {
+  font-size: 1.15rem;
+}
+
+.jury-mode button.primary {
+  font-size: 1.2rem;
+  padding: 0.9rem 1.5rem;
+}
+
+.jury-mode .metric strong {
+  font-size: 1.6rem;
+}
+
+.jury-mode .panel h2 {
+  font-size: 1rem;
+}
+
+.jury-mode .step {
+  font-size: 1.05rem;
+  padding: 0.85rem 1rem;
+}
+
+.jury-mode .event-type {
+  font-size: 0.85rem;
+}
+
+.jury-mode .event-msg {
+  font-size: 1.05rem;
+}
+
+.jury-mode .events {
+  max-height: 480px;
+}
+
+.jury-help {
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.15rem;
+  border-radius: 12px;
+  background: rgba(245, 166, 35, 0.08);
+  border: 1px solid rgba(245, 166, 35, 0.35);
+  font-size: 0.95rem;
+}
+
+.jury-help ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--muted);
+}
+
+.jury-help li {
+  margin-bottom: 0.35rem;
+}
+
+.empty-log {
+  color: var(--muted);
+  font-style: italic;
+  border-left-color: var(--border) !important;
+}
